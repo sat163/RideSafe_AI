@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">ANALYSIS RESULT</p><h1>Detection <span>report</span></h1>
+{% if not model_ready %}<div class="notice">No trained model is loaded. This page requires models/best.pt to produce real results.</div>{% endif %}
+<div class="result-grid">
+  <section class="panel"><h3>Input image</h3><img class="preview" src="{{ input_url }}" alt="Uploaded input image"></section>
+  <section class="panel"><h3>Annotated output</h3><img class="preview" src="{{ output_url }}" alt="YOLO annotated output"></section>
+</div>
+<section class="status-row">
+  <div class="panel"><span class="muted">TOTAL DETECTIONS</span><strong>{{ summary.total }}</strong></div>
+  <div class="panel"><span class="muted">HELMET</span><strong class="good">{{ summary.helmet }}</strong></div>
+  <div class="panel"><span class="muted">NO HELMET</span><strong class="bad">{{ summary.no_helmet }}</strong></div>
+</section>
+<section class="panel"><h3>Detection details</h3>
+{% if summary.detections %}<ul class="detection-list">{% for item in summary.detections %}<li><span>{{ item.label }}</span><b>{{ item.confidence }}%</b></li>{% endfor %}</ul>{% else %}<p class="muted">No objects were detected above the confidence threshold.</p>{% endif %}
+<a class="button secondary" href="{{ url_for('index') }}">Back to dashboard</a></section>
+{% endblock %}

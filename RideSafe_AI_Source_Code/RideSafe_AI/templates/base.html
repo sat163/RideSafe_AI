@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RideSafe AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="logo">R</span> RideSafe <b>AI</b></a>
+  <nav><a href="{{ url_for('index') }}">Dashboard</a><a href="{{ url_for('camera_page') }}">Webcam</a><a href="{{ url_for('about') }}">About</a></nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="notice">{% for message in messages %}{{ message }}{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>RideSafe AI · Academic prototype · YOLOv8 computer vision</footer>
+</body>
+</html>

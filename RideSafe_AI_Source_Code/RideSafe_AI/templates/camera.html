@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">LIVE INPUT</p><h1>Webcam <span>monitor</span></h1>
+<div class="panel camera-panel">
+<img class="camera-feed" src="{{ url_for('video_feed') }}" alt="Live webcam preview and detection feed">
+{% if not model_ready %}<p class="warning">Camera preview can work without weights, but helmet detection requires a trained model at <code>models/best.pt</code>.</p>{% endif %}
+</div>
+<div class="actions"><a class="button secondary" href="{{ url_for('stop_camera') }}">Stop camera</a><a class="button" href="{{ url_for('index') }}">Dashboard</a></div>
+<p class="muted small">Camera access depends on device permissions. Close this page and use Stop camera to release the webcam.</p>
+{% endblock %}

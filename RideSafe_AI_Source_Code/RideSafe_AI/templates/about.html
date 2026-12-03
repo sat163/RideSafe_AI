@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">PROJECT OVERVIEW</p><h1>About RideSafe <span>AI</span></h1>
+<section class="panel"><h2>Objective</h2><p>To demonstrate how computer vision can assist in identifying motorcycle riders with and without helmets from image or webcam input.</p>
+<h2>Workflow</h2><ol><li>Capture an image or webcam frame.</li><li>Pass the frame to a custom-trained YOLOv8 model.</li><li>Detect helmet-related classes and draw bounding boxes.</li><li>Display the annotated image and detection summary.</li></ol>
+<h2>Limitations</h2><p>This academic prototype is an assistance tool, not an automatic legal enforcement system. Accuracy depends on dataset quality, camera angle, lighting, occlusion and model validation. A human should review any real-world decision.</p></section>
+{% endblock %}

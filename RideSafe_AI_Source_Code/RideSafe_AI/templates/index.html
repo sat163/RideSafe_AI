@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">SMART ROAD SAFETY · COMPUTER VISION</p>
+  <h1>RideSafe <span>AI</span></h1>
+  <p class="lead">An AI-assisted prototype that analyses rider images and webcam video to identify helmet and no-helmet detections.</p>
+  <div class="actions"><a class="button" href="#upload">Analyse an image</a><a class="button secondary" href="{{ url_for('camera_page') }}">Open webcam</a></div>
+  </div>
+  <div class="hero-mark">🪖<small>WEAR HELMET.<br>RIDE SAFE.</small></div>
+</section>
+<div class="status-row">
+  <div class="panel"><span class="muted">DETECTION MODEL</span><strong>{% if model_ready %}Model loaded{% else %}Model not installed{% endif %}</strong></div>
+  <div class="panel"><span class="muted">ENGINE</span><strong>YOLOv8</strong></div>
+  <div class="panel"><span class="muted">INPUT SOURCES</span><strong>Image · Webcam</strong></div>
+</div>
+<section class="panel upload" id="upload">
+  <div><p class="eyebrow">IMAGE ANALYSIS</p><h2>Upload a rider image</h2><p class="muted">Choose a clear JPG or PNG image. The trained model will annotate detected objects.</p></div>
+  <form action="{{ url_for('detect_image') }}" method="post" enctype="multipart/form-data">
+    <label class="dropzone"> <span class="upload-icon">↑</span><b>Select an image</b><small>JPG, JPEG, PNG, BMP or WEBP · Max 12 MB</small><input type="file" name="image" accept="image/*" required></label>
+    <button class="button" type="submit">Run detection</button>
+  </form>
+  {% if not model_ready %}<p class="warning">Setup required: add your trained model as <code>models/best.pt</code>. See README.md.</p>{% endif %}
+</section>
+<section class="three">
+  <article class="panel"><div class="tile-icon">◉</div><h3>Capture</h3><p>Use a webcam or upload a sample image.</p></article>
+  <article class="panel"><div class="tile-icon">✳</div><h3>Analyse</h3><p>YOLOv8 predicts the trained helmet classes.</p></article>
+  <article class="panel"><div class="tile-icon">✓</div><h3>Review</h3><p>View labelled boxes and confidence scores.</p></article>
+</section>
+{% endblock %}

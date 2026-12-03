@@ -1,0 +1,2 @@
+Place your custom-trained YOLOv8 helmet detection weights here and name the file best.pt.
+Weights are not included because no trained model or dataset was provided.

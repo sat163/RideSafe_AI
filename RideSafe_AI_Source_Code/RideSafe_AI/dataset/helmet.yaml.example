@@ -1,0 +1,8 @@
+# Rename this file to helmet.yaml after editing the paths.
+path: ../your_helmet_dataset
+train: images/train
+val: images/val
+
+names:
+  0: helmet
+  1: no_helmet
